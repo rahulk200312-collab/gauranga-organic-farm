@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Gauranga Organic Farm</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body class="auth-page">
+
+    <!-- Navigation (Simplified for auth page) -->
+    <nav class="navbar solid-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-seedling"></i> Gauranga Organic Farm
+            </a>
+
+            <div class="nav-icons">
+                <a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Container -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join our organic community today.</p>
+            </div>
+
+            <form id="signupForm" class="auth-form" onsubmit="handleSignup(event)">
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullname" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-field">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="mobile">Mobile Number</label>
+                    <div class="input-field" style="display: flex; gap: 10px;">
+                        <div style="position: relative; flex: 1; display: flex; align-items: center;">
+                            <i class="fas fa-phone"
+                                style="position: absolute; left: 1rem; color: var(--text-light);"></i>
+                            <input type="tel" id="mobile" placeholder="Enter 10 digit number" pattern="[0-9]{10}"
+                                required
+                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border); border-radius: 8px;">
+                        </div>
+                        <button type="button" class="btn btn-outline" id="sendOtpBtn" onclick="sendOTP()"
+                            style="padding: 0 1rem; white-space: nowrap;">Send OTP</button>
+                    </div>
+                    <small id="mobile-msg"
+                        style="color: var(--primary); font-size: 0.8rem; margin-top: 0.3rem; display: block;"></small>
+                </div>
+
+                <div class="input-group" id="otp-group" style="display: none;">
+                    <label for="otp">Enter Verification Code (OTP)</label>
+                    <div class="input-field">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="otp" placeholder="Enter 4-digit OTP" pattern="[0-9]{4}">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Create a strong password" required
+                            minlength="6">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm_password" placeholder="Confirm your password" required
+                            minlength="6">
+                    </div>
+                    <small id="password-error" class="error-msg"></small>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let generatedOTP = null;
+        let isOtpVerified = false;
+
+        function sendOTP() {
+            const mobileInput = document.getElementById("mobile");
+            const mobileVal = mobileInput.value.trim();
+            const mobileMsg = document.getElementById("mobile-msg");
+
+            if (!/^[0-9]{10}$/.test(mobileVal)) {
+                mobileMsg.style.color = "#e63946";
+                mobileMsg.textContent = "Please enter a valid 10-digit mobile number.";
+                return;
+            }
+
+            // Generate standard 4-digit Mock OTP
+            generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            console.log("MOCK OTP Generated:", generatedOTP); // For debugging purposes
+
+            document.getElementById("sendOtpBtn").textContent = "Resend OTP";
+            mobileMsg.style.color = "var(--primary)";
+            mobileMsg.innerHTML = `OTP sent successfully! (<b>Mock OTP: ${generatedOTP}</b>)`;
+
+            document.getElementById("otp-group").style.display = "block";
+            document.getElementById("otp").setAttribute("required", "true");
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const pass = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm_password").value;
+            const errorMsg = document.getElementById("password-error");
+            const otpInput = document.getElementById("otp").value.trim();
+            const mobileMsg = document.getElementById("mobile-msg");
+
+            if (pass !== confirm) {
+                errorMsg.textContent = "Passwords do not match!";
+                return;
+            }
+
+            errorMsg.textContent = "";
+
+            if (!generatedOTP) {
+                mobileMsg.style.color = "#e63946";
+                mobileMsg.textContent = "Please verify your mobile number first.";
+                return;
+            }
+
+            if (otpInput !== generatedOTP) {
+                mobileMsg.style.color = "#e63946";
+                mobileMsg.textContent = "Invalid OTP. Please try again.";
+                return;
+            }
+
+            // OTP is matched
+            isOtpVerified = true;
+            mobileMsg.style.color = "var(--primary)";
+            mobileMsg.textContent = "Mobile number verified successfully!";
+
+            // Mock successful registration
+            const btn = document.querySelector(".auth-btn");
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Registering...';
+
+            setTimeout(() => {
+                alert("Account created successfully! Welcome to Gauranga Organic Farm.");
+                window.location.href = "index.html";
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

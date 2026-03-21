@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gauranga Organic Farm | Fresh & Natural</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <p><i class="fas fa-leaf"></i> 100% Certified Organic | Free Delivery on orders over ₹500 | Farm Fresh to your
+            Doorstep <i class="fas fa-leaf"></i></p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-seedling"></i> Gauranga Organic Farm
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#shop">Shop Fresh</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search..." class="search-input">
+                    <a href="#" aria-label="Search" class="search-btn" id="search-btn"><i class="fas fa-search"></i></a>
+                </div>
+                <a href="signup.html" aria-label="User Account"><i class="fas fa-user"></i></a>
+                <a href="checkout.html" class="cart-icon" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Direct from our Farm</span>
+            <h1>Nature's Purest <span>Bounty</span></h1>
+            <p>Experience the true taste of ancient Indian farming. We grow organic, pesticide-free vegetables, fruits,
+                and A2 dairy products with love and care.</p>
+            <div class="hero-btns">
+                <a href="#shop" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                <a href="#about" class="btn btn-outline">Our Farming Process</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&auto=format&fit=crop&q=80"
+                alt="Fresh Organic Vegetables from Gauranga Farm" class="hero-image-hd">
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-box" data-tilt data-tilt-max="20" data-tilt-scale="1.05" data-tilt-glare="true"
+            data-tilt-max-glare="0.5">
+            <i class="fas fa-leaf"></i>
+            <h3>100% Organic</h3>
+            <p>No synthetic chemicals or pesticides.</p>
+        </div>
+        <div class="feature-box" data-tilt data-tilt-max="20" data-tilt-scale="1.05" data-tilt-glare="true"
+            data-tilt-max-glare="0.5">
+            <i class="fas fa-truck-fast"></i>
+            <h3>Farm to Door</h3>
+            <p>Harvested today, delivered tomorrow.</p>
+        </div>
+        <div class="feature-box" data-tilt data-tilt-max="20" data-tilt-scale="1.05" data-tilt-glare="true"
+            data-tilt-max-glare="0.5">
+            <i class="fas fa-cow"></i>
+            <h3>A2 Dairy</h3>
+            <p>Pure milk from grass-fed Desi cows.</p>
+        </div>
+        <div class="feature-box" data-tilt data-tilt-max="20" data-tilt-scale="1.05" data-tilt-glare="true"
+            data-tilt-max-glare="0.5">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>Sustainable</h3>
+            <p>Eco-friendly and traditional Vedic farming.</p>
+        </div>
+    </section>
+
+    <!-- A2 Gir Cow Section -->
+    <section id="gir-cow" style="padding: 5rem 2rem; background-color: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary-dark);">The Pride of Our Farm: <span
+                        style="color: var(--accent);">A2 Gir Cows</span></h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 1rem auto; font-size: 1.1rem;">Our
+                    traditional Indian Gir cows are the source of our incredibly pure dairy products. Known for their
+                    unique anatomy and A2 milk, they are nurtured with love and organic fodder.</p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                <div style="position: relative; text-align: center; background: #000; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; transform-style: preserve-3d;"
+                    data-tilt data-tilt-max="10" data-tilt-scale="1.02" data-tilt-glare="true"
+                    data-tilt-max-glare="0.5">
+                    <!-- User Provided Diagram Cow Image -->
+                    <img src="images/gir-cow.jpg" alt="A2 Gir Cow Diagram with labels"
+                        style="width: 100%; display: block; transform: translateZ(20px);">
+                </div>
+
+                <div>
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-check-circle"></i> Prominent Hump
+                        </h3>
+                        <p style="color: var(--text-light); margin-top: 0.5rem;">The Surya Ketu Nadi (vein) passes
+                            through the prominent hump, absorbing solar energy to enrich the milk with golden
+                            properties.</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-check-circle"></i> Rounded Shape Forehead
+                        </h3>
+                        <p style="color: var(--text-light); margin-top: 0.5rem;">Their majestic, deeply rounded
+                            foreheads give them a calm, peaceful nature—resulting in hormone-free, stress-free milk.</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h3
+                            style="font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-check-circle"></i> Folded Dewlap
+                        </h3>
+                        <p style="color: var(--text-light); margin-top: 0.5rem;">A prominent skin fold beneath their
+                            neck helps them stay cool and strongly supports higher immunity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Dairy Products Highlight -->
+    <section style="background-color: var(--primary-light); padding: 5rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 2.5rem; color: var(--white); margin-bottom: 3rem;">Premium Heritage Dairy</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+                <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transform-style: preserve-3d;"
+                    data-tilt data-tilt-max="15" data-tilt-scale="1.02" data-tilt-glare="true"
+                    data-tilt-max-glare="0.4">
+                    <img src="images/butter.jpg" alt="Fresh White Butter"
+                        style="width: 100%; height: 250px; object-fit: cover; transform: translateZ(20px);">
+                    <div style="padding: 1.5rem; text-align: left; transform: translateZ(30px);">
+                        <h3 style="color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Fresh White
+                            Butter (Makhan)</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem;">Hand-churned traditionally using the
+                            Bilona method just like in the old days.</p>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transform-style: preserve-3d;"
+                    data-tilt data-tilt-max="15" data-tilt-scale="1.02" data-tilt-glare="true"
+                    data-tilt-max-glare="0.4">
+                    <img src="images/ghee.jpg" alt="A2 Cultured Ghee in a field"
+                        style="width: 100%; height: 250px; object-fit: cover; transform: translateZ(20px);">
+                    <div style="padding: 1.5rem; text-align: left; transform: translateZ(30px);">
+                        <h3 style="color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">A2 Cultured
+                            Golden Ghee</h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem;">Liquid gold crafted from pure A2 curd,
+                            simmering slowly to retain full nutritional value.</p>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transform-style: preserve-3d;"
+                    data-tilt data-tilt-max="15" data-tilt-scale="1.02" data-tilt-glare="true"
+                    data-tilt-max-glare="0.4">
+                    <img src="images/honey.jpg" alt="Organic Honey"
+                        style="width: 100%; height: 250px; object-fit: cover; transform: translateZ(20px);">
+                    <div style="padding: 1.5rem; text-align: left; transform: translateZ(30px);">
+                        <h3 style="color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Raw Farm Honey
+                        </h3>
+                        <p style="color: var(--text-light); font-size: 0.95rem;">Unheated and unfiltered—collected
+                            harmoniously from our farm's blossom fields.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ghee Preparation Video Section -->
+    <section class="bilona-video-section"
+        style="padding: 6rem 2rem; background-color: var(--white); text-align: center;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="section-title" style="margin-bottom: 2.5rem;">
+                <h2 style="font-size: 2.5rem; color: var(--primary-dark);">The Traditional <span
+                        style="color: var(--accent);">Bilona</span> Method</h2>
+                <p style="color: var(--text-light); max-width: 700px; margin: 1rem auto; font-size: 1.1rem;">Watch the
+                    pure and ancient process of hand-churning our golden A2 Ghee using wooden bilona from fresh farm
+                    curd.</p>
+            </div>
+
+            <div class="video-wrapper"
+                style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); border: 5px solid var(--bg-light); background: #000;">
+
+                <!-- Custom Thumbnail Overlay -->
+                <div id="video-thumbnail-overlay"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;"
+                    onclick="document.getElementById('video-thumbnail-overlay').style.display='none'; document.getElementById('ghee-youtube-frame').src='https://www.youtube.com/embed/HPz9_bgkhYQ?autoplay=1&rel=0'; document.getElementById('ghee-youtube-frame').style.display='block';">
+                    <img src="images/ghee_video_thumbnail.png" alt="Traditional Ghee Making"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: transform 0.2s;"
+                        onmouseover="this.style.transform='translate(-50%, -50%) scale(1.1)'"
+                        onmouseout="this.style.transform='translate(-50%, -50%) scale(1)'">
+                        <i class="fas fa-play" style="color: white; font-size: 2rem; margin-left: 5px;"></i>
+                    </div>
+                </div>
+
+                <!-- Hidden YouTube iFrame (Starts playing when thumbnail is clicked) -->
+                <iframe id="ghee-youtube-frame" src=""
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: none;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="products-section">
+        <div class="section-title">
+            <h2>Fresh Arrivals</h2>
+            <p>Handpicked from our fields this morning</p>
+        </div>
+
+        <div class="category-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="vegetables">Vegetables</button>
+            <button class="filter-btn" data-filter="fruits">Fruits</button>
+            <button class="filter-btn" data-filter="dairy">Dairy</button>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <!-- Products will be dynamically loaded via JS -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-grid">
+            <div class="about-images">
+                <img src="images/gauranga_cows.png" alt="Cows on Farm" class="about-img main-img">
+                <img src="images/gauranga_farmer_hands.png" alt="Farmer Hands" class="about-img sub-img">
+            </div>
+            <div class="about-content">
+                <h2>The Gauranga Philosophy</h2>
+                <p>At Gauranga Organic Farm, we believe that food should grow as nature intended. By avoiding all
+                    harmful
+                    chemicals and relying entirely on organic compost, cow dung manure, and traditional Vedic farming
+                    techniques, we heal the soil while producing highly nutritious crops.</p>
+                <p>Every vegetable, fruit, and dairy product you buy supports local farmers and helps build a
+                    sustainable
+                    future for our children.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3><i class="fas fa-seedling"></i> Gauranga Organic Farm</h3>
+                <p>Bringing you the healthiest, chemical-free food directly from Mother Earth.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" id="contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Vrindavan, India</p>
+                <p><i class="fas fa-envelope"></i> rahulk200312@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 6200057077</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gauranga Organic Farm. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916200057077?text=Hello%20Gauranga%20Organic%20Farm,%20I%20would%20like%20to%20order%20some%20fresh%20organic%20produce!"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="script.js?v=8"></script>
+</body>
+
+</html>

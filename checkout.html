@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Gauranga Organic Farm</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+        }
+
+        .checkout-section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .checkout-section h2 {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            border: 1px solid var(--border);
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: rgba(45, 106, 79, 0.05);
+        }
+
+        .payment-method input[type="radio"] {
+            transform: scale(1.4);
+            accent-color: var(--primary);
+        }
+
+        .order-summary {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .summary-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-top: 2px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar solid-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-seedling"></i> Gauranga Organic
+            </a>
+
+            <div class="nav-icons">
+                <a href="index.html" aria-label="Home"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Container with Separate Layouts -->
+    <form class="checkout-container" onsubmit="handleCheckout(event)">
+
+        <!-- 1. Address Layout (Left Column) -->
+        <div class="checkout-section">
+            <h2><i class="fas fa-map-marked-alt" style="color: var(--accent);"></i> Shipping Address</h2>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <div class="input-field">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Street Address</label>
+                <div class="input-field">
+                    <i class="fas fa-home"></i>
+                    <input type="text" placeholder="123 Farm Road, Sector 4" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label>City / Town</label>
+                    <div class="input-field">
+                        <i class="fas fa-city"></i>
+                        <input type="text" placeholder="Vrindavan" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Pincode</label>
+                    <div class="input-field">
+                        <i class="fas fa-map-pin"></i>
+                        <input type="text" placeholder="281121" required pattern="[0-9]{6}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-top: 1.5rem;">
+                <label>Delivery Instructions (Optional)</label>
+                <textarea rows="3"
+                    style="width: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);"
+                    placeholder="Leave at the front door..."></textarea>
+            </div>
+        </div>
+
+        <!-- 2. Payment Layout (Right Column) -->
+        <div class="checkout-section">
+            <h2><i class="fas fa-wallet" style="color: var(--primary-light);"></i> Payment Mode</h2>
+
+            <!-- Payment Methods List -->
+            <div class="payment-methods">
+                <!-- UPI -->
+                <label class="payment-method" style="flex-wrap: wrap;">
+                    <input type="radio" name="payment" value="upi" required>
+                    <i class="fas fa-qrcode" style="color: var(--accent); font-size: 1.8rem; width: 30px;"></i>
+                    <div style="flex: 1;">
+                        <strong style="font-size: 1.1rem;">UPI / QR Code</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-light); margin: 0;">GPay, PhonePe, Paytm</p>
+                    </div>
+
+                    <!-- QR Code Container (Hidden by default) -->
+                    <div id="qr-container"
+                        style="display: none; width: 100%; text-align: center; margin-top: 1rem; border-top: 1px dashed var(--border); padding-top: 1.5rem;">
+                        <img id="upi-qr"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=organic@upi"
+                            alt="UPI QR Code"
+                            style="border-radius: 8px; border: 2px solid var(--primary); padding: 5px; background: white;">
+                        <p style="font-size: 0.9rem; color: var(--primary-dark); font-weight: 500; margin-top: 0.8rem;">
+                            Scan to pay <strong id="qr-amount">₹0</strong></p>
+                        <p style="font-size: 0.75rem; color: var(--text-light);">Wait for confirmation after scanning
+                        </p>
+                    </div>
+                </label>
+
+                <!-- Cards -->
+                <label class="payment-method" style="flex-wrap: wrap;">
+                    <input type="radio" name="payment" value="card">
+                    <i class="fas fa-credit-card" style="color: var(--primary); font-size: 1.8rem; width: 30px;"></i>
+                    <div style="flex: 1;">
+                        <strong style="font-size: 1.1rem;">Credit / Debit Card</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-light); margin: 0;">Visa, Mastercard, RuPay</p>
+                    </div>
+
+                    <!-- Card Details Form (Hidden by default) -->
+                    <div id="card-container"
+                        style="display: none; width: 100%; margin-top: 1rem; border-top: 1px dashed var(--border); padding-top: 1.5rem;">
+                        <div class="input-group" style="margin-bottom: 1rem;">
+                            <label style="font-size: 0.85rem; display: block; margin-bottom: 0.4rem;">Card
+                                Number</label>
+                            <div class="input-field" style="display: flex; align-items: center; position: relative;">
+                                <i class="fas fa-credit-card"
+                                    style="position: absolute; left: 1rem; color: var(--text-light);"></i>
+                                <input type="text" id="card-num" placeholder="0000 0000 0000 0000" pattern="[0-9 ]*"
+                                    maxlength="19"
+                                    style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border); border-radius: 8px;">
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="gap: 1rem; margin-bottom: 1rem;">
+                            <div class="input-group">
+                                <label style="font-size: 0.85rem; display: block; margin-bottom: 0.4rem;">Expiry
+                                    (MM/YY)</label>
+                                <div class="input-field"
+                                    style="display: flex; align-items: center; position: relative;">
+                                    <i class="fas fa-calendar"
+                                        style="position: absolute; left: 1rem; color: var(--text-light);"></i>
+                                    <input type="text" id="card-exp" placeholder="MM/YY" pattern=".*" maxlength="5"
+                                        style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border); border-radius: 8px;">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label style="font-size: 0.85rem; display: block; margin-bottom: 0.4rem;">CVV</label>
+                                <div class="input-field"
+                                    style="display: flex; align-items: center; position: relative;">
+                                    <i class="fas fa-lock"
+                                        style="position: absolute; left: 1rem; color: var(--text-light);"></i>
+                                    <input type="password" id="card-cvv" placeholder="123" pattern="[0-9]{3,4}"
+                                        maxlength="4"
+                                        style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border); border-radius: 8px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label style="font-size: 0.85rem; display: block; margin-bottom: 0.4rem;">Name on
+                                Card</label>
+                            <div class="input-field" style="display: flex; align-items: center; position: relative;">
+                                <i class="fas fa-user"
+                                    style="position: absolute; left: 1rem; color: var(--text-light);"></i>
+                                <input type="text" id="card-name" placeholder="John Doe"
+                                    style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border); border-radius: 8px;">
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- COD -->
+                <label class="payment-method">
+                    <input type="radio" name="payment" value="cod">
+                    <i class="fas fa-truck-fast" style="color: var(--text-main); font-size: 1.8rem; width: 30px;"></i>
+                    <div>
+                        <strong style="font-size: 1.1rem;">Cash on Delivery</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-light); margin: 0;">Pay with cash when order
+                            arrives</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Order Value Summary -->
+            <div class="order-summary">
+                <div id="cart-items-list" style="margin-bottom: 2rem;">
+                    <!-- Items will be injected here -->
+                </div>
+                <div class="summary-row">
+                    <span>Items Total (<span id="summary-count">0</span>)</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="summary-row" style="color: var(--primary-light);">
+                    <span>Delivery Fee</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total Amount</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+            </div>
+
+            <!-- Checkout Button -->
+            <button type="submit" class="btn btn-primary auth-btn"
+                style="margin-top: 2.5rem; border-radius: 50px; font-size: 1.1rem;">
+                <i class="fas fa-check-circle"></i> Confirm & Place Order
+            </button>
+            <p style="text-align: center; color: var(--text-light); font-size: 0.8rem; margin-top: 1rem;"><i
+                    class="fas fa-lock"></i> SSL Secured Checkout</p>
+        </div>
+
+    </form>
+
+    <script>
+        // On Load Logic
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCartSummary();
+            setupPaymentToggles();
+        });
+
+        function renderCartSummary() {
+            const listContainer = document.getElementById('cart-items-list');
+            const summaryCount = document.getElementById('summary-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const qrAmountEl = document.getElementById('qr-amount');
+            
+            if (cart.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">Your cart is empty.</p>';
+                summaryCount.textContent = '0';
+                subtotalEl.textContent = '₹0';
+                totalEl.textContent = '₹0';
+                qrAmountEl.textContent = '₹0';
+                return;
+            }
+
+            let total = 0;
+            let totalQty = 0;
+            listContainer.innerHTML = '';
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                totalQty += item.quantity;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'summary-row';
+                itemRow.style.fontSize = '0.9rem';
+                itemRow.style.color = 'var(--text-light)';
+                itemRow.style.marginBottom = '0.8rem';
+                itemRow.innerHTML = `
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <img src="${item.image}" style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 600; color: var(--text-main);">${item.title}</div>
+                            <div>₹${item.price} x ${item.quantity}</div>
+                        </div>
+                    </div>
+                    <div style="font-weight: 600; color: var(--text-main);">₹${itemTotal}</div>
+                `;
+                listContainer.appendChild(itemRow);
+            });
+
+            summaryCount.textContent = totalQty;
+            subtotalEl.textContent = `₹${total}`;
+            totalEl.textContent = `₹${total}`;
+            qrAmountEl.textContent = `₹${total}`;
+
+            // Generate Dynamic QR encoded with Total value
+            const qrImage = document.getElementById('upi-qr');
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=gauranga@upi&pn=Gauranga%20Organic%20Farm&am=${total}&cu=INR`;
+        }
+
+        function setupPaymentToggles() {
+            const paymentRadios = document.querySelectorAll('input[name="payment"]');
+            const qrContainer = document.getElementById('qr-container');
+            const cardContainer = document.getElementById('card-container');
+            const cardInputs = [document.getElementById('card-num'), document.getElementById('card-exp'), document.getElementById('card-cvv'), document.getElementById('card-name')];
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    qrContainer.style.display = val === 'upi' ? 'block' : 'none';
+                    cardContainer.style.display = val === 'card' ? 'block' : 'none';
+
+                    cardInputs.forEach(input => {
+                        if (val === 'card') {
+                            input.setAttribute('required', 'true');
+                        } else {
+                            input.removeAttribute('required');
+                        }
+                    });
+                });
+            });
+
+            // Auto-space card number
+            document.getElementById('card-num').addEventListener('input', function (e) {
+                let value = e.target.value.replace(/[^\d]/g, '');
+                e.target.value = value.replace(/(.{4})/g, '$1 ').trim();
+            });
+
+            // Auto-format MM/YY
+            document.getElementById('card-exp').addEventListener('input', function (e) {
+                let val = e.target.value.replace(/[^\d]/g, '');
+                if (val.length > 2) {
+                    val = val.substring(0, 2) + '/' + val.substring(2, 4);
+                }
+                e.target.value = val;
+            });
+        }
+
+        // Form Submit
+        function handleCheckout(e) {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items before checking out.");
+                window.location.href = "index.html#shop";
+                return;
+            }
+
+            const btn = document.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Processing Payment...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("🎉 Order Placed Successfully! Your fresh organic goods will be delivered shortly.");
+                localStorage.removeItem('cart');
+                localStorage.removeItem('cartCount');
+                window.location.href = "index.html";
+            }, 2000);
+        }
+
+    </script>
+</body>
+
+</html>
