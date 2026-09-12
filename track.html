@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Gauranga Organic Farm</title>
+    <script>
+        (function() {
+            try {
+                var o = window.fetch;
+                var c = typeof o === 'function' ? o.bind(window) : o;
+                Object.defineProperty(window, 'fetch', {
+                    get: function() { return c; },
+                    set: function(f) { c = f; },
+                    configurable: true,
+                    enumerable: true
+                });
+                var p = window.Window ? window.Window.prototype : Object.getPrototypeOf(window);
+                if (p && p !== Object.prototype) {
+                    try {
+                        Object.defineProperty(p, 'fetch', {
+                            get: function() { return c; },
+                            set: function(f) { c = f; },
+                            configurable: true,
+                            enumerable: true
+                        });
+                    } catch(e) {}
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        .track-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .track-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .search-box-track {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .search-box-track input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+
+        .search-box-track input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+        }
+
+        /* Order Details & Timeline */
+        .order-meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .order-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-confirmed { background: #dbeafe; color: #1e40af; }
+        .badge-packed { background: #e0e7ff; color: #3730a3; }
+        .badge-dispatched { background: #f3e8ff; color: #6b21a8; }
+        .badge-out-for-delivery { background: #fed7aa; color: #9a3412; }
+        .badge-delivered { background: #dcfce7; color: #166534; }
+        .badge-cancelled { background: #fee2e2; color: #991b1b; }
+
+        /* Progress Steps Bar */
+        .timeline-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2.5rem 0 3.5rem;
+        }
+
+        .timeline-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .timeline-progress-bar {
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            height: 4px;
+            background: var(--primary);
+            z-index: 2;
+            transition: width 0.6s ease;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid #cbd5e1;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.6rem;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .step-item.active .step-icon {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 0 5px rgba(45, 106, 79, 0.2);
+        }
+
+        .step-item.completed .step-icon {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .step-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .step-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Order Items List */
+        .item-list-track {
+            border-top: 1px dashed var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .track-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .track-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .track-item-info img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .step-title { font-size: 0.7rem; }
+            .timeline-steps { margin: 1.5rem 0 2rem; }
+            .step-icon { width: 34px; height: 34px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <p><i class="fas fa-leaf"></i> 100% Certified Organic | Farm Fresh to your Doorstep <i class="fas fa-leaf"></i></p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar solid-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-seedling"></i> Gauranga Organic Farm
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#shop">Shop</a></li>
+                <li><a href="track.html" class="active">Track Order</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="signup.html" aria-label="User Account"><i class="fas fa-user"></i></a>
+                <a href="checkout.html" class="cart-icon" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="track-container">
+        <!-- Search Card -->
+        <div class="track-card">
+            <h2 style="font-size: 1.8rem; color: var(--primary-dark);"><i class="fas fa-truck-fast"></i> Live Order Tracking</h2>
+            <p style="color: var(--text-light); margin-top: 0.5rem;">Enter your Order ID (e.g. <b>GOF-2026-1001</b>) or your registered 10-digit mobile number to track fresh delivery progress.</p>
+            
+            <form id="track-form" onsubmit="searchOrder(event)">
+                <div class="search-box-track">
+                    <input type="text" id="order-input" placeholder="e.g. GOF-2026-1001 or 9876543210" required>
+                    <button type="submit" id="track-btn" class="btn btn-primary" style="padding: 0.9rem 1.8rem; border-radius: 10px; font-weight: 600;">
+                        <i class="fas fa-search"></i> Track Order
+                    </button>
+                </div>
+            </form>
+
+            <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-light);">
+                <span>Tip: Try sample order <b><a href="javascript:void(0)" onclick="quickLookup('GOF-2026-1001')" style="color: var(--primary); text-decoration: underline;">GOF-2026-1001</a></b></span>
+            </div>
+        </div>
+
+        <!-- Result Container -->
+        <div id="order-result" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Update cart count
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const count = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+        const countEl = document.querySelector('.cart-count');
+        if (countEl) countEl.textContent = count;
+
+        // Auto-read ?order= from URL
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const orderParam = params.get('order');
+            if (orderParam) {
+                document.getElementById('order-input').value = orderParam;
+                fetchTracking(orderParam);
+            }
+        });
+
+        function quickLookup(id) {
+            document.getElementById('order-input').value = id;
+            fetchTracking(id);
+        }
+
+        function searchOrder(e) {
+            e.preventDefault();
+            const id = document.getElementById('order-input').value.trim();
+            if (!id) return;
+            fetchTracking(id);
+        }
+
+        async function fetchTracking(identifier) {
+            const btn = document.getElementById('track-btn');
+            const resultDiv = document.getElementById('order-result');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Searching...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/api/orders/track/${encodeURIComponent(identifier)}`);
+                const data = await res.json();
+
+                btn.innerHTML = '<i class="fas fa-search"></i> Track Order';
+                btn.disabled = false;
+
+                if (!res.ok) {
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <div class="track-card" style="text-align: center; border-left: 4px solid #ef4444;">
+                            <i class="fas fa-circle-exclamation" style="font-size: 2.5rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                            <h3 style="color: #991b1b; margin-bottom: 0.5rem;">Order Not Found</h3>
+                            <p style="color: var(--text-light);">${data.error || 'Please double check your Order ID or phone number.'}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                renderOrderTracking(data.order);
+            } catch (err) {
+                btn.innerHTML = '<i class="fas fa-search"></i> Track Order';
+                btn.disabled = false;
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <div class="track-card" style="text-align: center; color: #991b1b;">
+                        <p>Error connecting to farm tracking service. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderOrderTracking(order) {
+            const resultDiv = document.getElementById('order-result');
+            resultDiv.style.display = 'block';
+
+            // Calculate progress percentage
+            const stages = ['Confirmed', 'Packed', 'Dispatched', 'Out for Delivery', 'Delivered'];
+            let currentStageIdx = stages.findIndex(s => s.toLowerCase() === order.orderStatus.toLowerCase());
+            if (currentStageIdx === -1) {
+                currentStageIdx = 0;
+            }
+            const progressPct = ((currentStageIdx) / (stages.length - 1)) * 90;
+
+            const badgeClass = `badge-${order.orderStatus.toLowerCase().replace(/\s+/g, '-')}`;
+
+            let itemsHtml = '';
+            if (Array.isArray(order.items)) {
+                order.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="track-item-row">
+                            <div class="track-item-info">
+                                <img src="${item.image || 'images/butter.jpg'}" alt="${item.title}">
+                                <div>
+                                    <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">${item.title}</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-light);">₹${item.price} ${item.unit || ''} × ${item.quantity}</div>
+                                </div>
+                            </div>
+                            <div style="font-weight: 600; color: var(--primary);">₹${item.price * item.quantity}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            let timelineLogsHtml = '';
+            if (Array.isArray(order.timeline)) {
+                order.timeline.forEach(log => {
+                    timelineLogsHtml += `
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: var(--primary); margin-top: 3px;"></i>
+                            <div>
+                                <strong style="font-size: 0.9rem; color: var(--text-main);">${log.status}</strong>
+                                <p style="font-size: 0.85rem; color: var(--text-light); margin: 0;">${log.description}</p>
+                                <small style="font-size: 0.75rem; color: #94a3b8;">${log.timestamp}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            resultDiv.innerHTML = `
+                <div class="track-card">
+                    <div class="order-meta-header">
+                        <div>
+                            <span style="font-size: 0.85rem; color: var(--text-light);">Tracking Order</span>
+                            <h2 style="font-size: 1.6rem; color: var(--primary-dark);">${order.orderNumber}</h2>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="order-badge ${badgeClass}">
+                                <i class="fas fa-circle-dot"></i> ${order.orderStatus}
+                            </span>
+                            <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.4rem;">
+                                Payment: <b>${order.paymentMethod.toUpperCase()}</b> (${order.paymentStatus})
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps Timeline -->
+                    <div class="timeline-steps">
+                        <div class="timeline-progress-bar" style="width: ${progressPct}%;"></div>
+                        <div class="step-item ${currentStageIdx >= 0 ? 'completed' : ''} ${currentStageIdx === 0 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-file-invoice"></i></div>
+                            <div class="step-title">Confirmed</div>
+                        </div>
+                        <div class="step-item ${currentStageIdx >= 1 ? 'completed' : ''} ${currentStageIdx === 1 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-box-open"></i></div>
+                            <div class="step-title">Farm Packed</div>
+                        </div>
+                        <div class="step-item ${currentStageIdx >= 2 ? 'completed' : ''} ${currentStageIdx === 2 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-truck"></i></div>
+                            <div class="step-title">Dispatched</div>
+                        </div>
+                        <div class="step-item ${currentStageIdx >= 3 ? 'completed' : ''} ${currentStageIdx === 3 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+                            <div class="step-title">Out for Delivery</div>
+                        </div>
+                        <div class="step-item ${currentStageIdx >= 4 ? 'completed' : ''} ${currentStageIdx === 4 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-house-chimney"></i></div>
+                            <div class="step-title">Delivered</div>
+                        </div>
+                    </div>
+
+                    <!-- Customer & Shipping Details -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: #f8fafc; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <div>
+                            <h4 style="color: var(--primary-dark); margin-bottom: 0.5rem;"><i class="fas fa-map-pin"></i> Delivery Address</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.2rem;"><b>${order.customer.name}</b></p>
+                            <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.2rem;">${order.customer.address}, ${order.customer.city || ''} ${order.customer.pincode || ''}</p>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Phone: ${order.customer.phone}</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary-dark); margin-bottom: 0.5rem;"><i class="fas fa-clock-rotate-left"></i> Farm Activity Log</h4>
+                            <div>${timelineLogsHtml}</div>
+                        </div>
+                    </div>
+
+                    <!-- Items Summary -->
+                    <div class="item-list-track">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary-dark);">Items in Order (${order.items.length})</h4>
+                        ${itemsHtml}
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; color: var(--primary-dark); margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--border);">
+                            <span>Total Paid / Payable:</span>
+                            <span>₹${order.totalAmount}</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                        <a href="https://wa.me/916200057077?text=Hi%20Gauranga%20Farm,%20checking%20status%20for%20order%20${order.orderNumber}" target="_blank" class="btn btn-outline" style="border-radius: 8px; font-size: 0.9rem;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Support
+                        </a>
+                        <button onclick="window.print()" class="btn btn-primary" style="border-radius: 8px; font-size: 0.9rem;">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

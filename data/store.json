@@ -1,0 +1,525 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "A2 Cultured Golden Ghee",
+      "category": "dairy",
+      "price": 1800,
+      "originalPrice": 2000,
+      "unit": "/ kg",
+      "stock": 42,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 128,
+      "image": "images/ghee.jpg",
+      "badge": "Bestseller",
+      "organic": true,
+      "description": "Hand-churned traditional Bilona method ghee from grass-fed Gir cows' cultured curd. Packed with natural vitamins and golden solar energy.",
+      "isFeatured": true
+    },
+    {
+      "id": 2,
+      "title": "Pure A2 Gir Cow Raw Milk",
+      "category": "dairy",
+      "price": 90,
+      "originalPrice": 100,
+      "unit": "/ liter",
+      "stock": 120,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 215,
+      "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Fresh Daily",
+      "organic": true,
+      "description": "100% natural, unadulterated raw whole A2 milk directly from Indian Gir cows. Naturally rich in A2 beta-casein proteins and easily digestible.",
+      "isFeatured": true
+    },
+    {
+      "id": 3,
+      "title": "Fresh White Butter (Makhan)",
+      "category": "dairy",
+      "price": 600,
+      "originalPrice": 680,
+      "unit": "/ kg",
+      "stock": 35,
+      "inStock": true,
+      "rating": 4.8,
+      "reviewsCount": 84,
+      "image": "images/butter.jpg",
+      "badge": "Hand Churned",
+      "organic": true,
+      "description": "Freshly churned white butter (Makhan) made with zero preservatives and no added salt. Melt-in-mouth traditional aroma and taste.",
+      "isFeatured": true
+    },
+    {
+      "id": 4,
+      "title": "Raw Forest Blossom Honey",
+      "category": "pantry",
+      "price": 450,
+      "originalPrice": 520,
+      "unit": "/ 500g",
+      "stock": 50,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 92,
+      "image": "images/honey.jpg",
+      "badge": "100% Pure",
+      "organic": true,
+      "description": "Raw, unpasteurized honey harvested harmoniously from wildflower hives around our organic farm.",
+      "isFeatured": true
+    },
+    {
+      "id": 5,
+      "title": "Traditional Farm Curd (Dahi)",
+      "category": "dairy",
+      "price": 120,
+      "originalPrice": 140,
+      "unit": "/ kg",
+      "stock": 60,
+      "inStock": true,
+      "rating": 4.8,
+      "reviewsCount": 65,
+      "image": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Probiotic",
+      "organic": true,
+      "description": "Naturally set thick clay-pot curd prepared from pure Gir cow milk, loaded with active gut-friendly probiotics.",
+      "isFeatured": false
+    },
+    {
+      "id": 6,
+      "title": "A2 Paneer (Cottage Cheese)",
+      "category": "dairy",
+      "price": 450,
+      "originalPrice": 500,
+      "unit": "/ kg",
+      "stock": 40,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 110,
+      "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Soft & Fresh",
+      "organic": true,
+      "description": "Ultra-soft, velvety cottage cheese curdled naturally with lemon from fresh morning Gir cow milk.",
+      "isFeatured": false
+    },
+    {
+      "id": 7,
+      "title": "Fresh Desi Tomatoes",
+      "category": "vegetables",
+      "price": 60,
+      "originalPrice": 75,
+      "unit": "/ kg",
+      "stock": 80,
+      "inStock": true,
+      "rating": 4.7,
+      "reviewsCount": 76,
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Farm Picked",
+      "organic": true,
+      "description": "Juicy, heirloom desi tomatoes harvested at peak ripeness. Zero chemical ripening agents.",
+      "isFeatured": true
+    },
+    {
+      "id": 8,
+      "title": "Organic Green Peas",
+      "category": "vegetables",
+      "price": 90,
+      "originalPrice": 110,
+      "unit": "/ kg",
+      "stock": 55,
+      "inStock": true,
+      "rating": 4.8,
+      "reviewsCount": 52,
+      "image": "images/organic_green_peas.png",
+      "badge": "Sweet & Tender",
+      "organic": true,
+      "description": "Crisp, sweet, organic green peas freshly plucked from our sustainable vegetable beds.",
+      "isFeatured": true
+    },
+    {
+      "id": 9,
+      "title": "Organic Red Onions",
+      "category": "vegetables",
+      "price": 35,
+      "originalPrice": 45,
+      "unit": "/ kg",
+      "stock": 150,
+      "inStock": true,
+      "rating": 4.6,
+      "reviewsCount": 43,
+      "image": "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Pungent & Crisp",
+      "organic": true,
+      "description": "Organically grown high-flavor red onions cured naturally in farm sheds.",
+      "isFeatured": false
+    },
+    {
+      "id": 10,
+      "title": "Farm Fresh Carrots",
+      "category": "vegetables",
+      "price": 55,
+      "originalPrice": 70,
+      "unit": "/ kg",
+      "stock": 70,
+      "inStock": true,
+      "rating": 4.7,
+      "reviewsCount": 39,
+      "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Crunchy",
+      "organic": true,
+      "description": "Sweet winter red carrots grown in nutrient-dense compost without synthetic fertilizers.",
+      "isFeatured": false
+    },
+    {
+      "id": 11,
+      "title": "Organic Spinach (Palak)",
+      "category": "vegetables",
+      "price": 40,
+      "originalPrice": 50,
+      "unit": "/ bunch",
+      "stock": 65,
+      "inStock": true,
+      "rating": 4.8,
+      "reviewsCount": 58,
+      "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Iron Rich",
+      "organic": true,
+      "description": "Tender, vibrant green spinach leaves washed with clean farm water and harvested daily.",
+      "isFeatured": false
+    },
+    {
+      "id": 12,
+      "title": "Farm Fresh Mangoes (Alphonso)",
+      "category": "fruits",
+      "price": 250,
+      "originalPrice": 300,
+      "unit": "/ dozen",
+      "stock": 25,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 140,
+      "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Seasonal Pride",
+      "organic": true,
+      "description": "Naturally ripened, heavenly fragrant Alphonso mangoes with succulent golden pulp.",
+      "isFeatured": true
+    },
+    {
+      "id": 13,
+      "title": "Ripe Bananas (Organic)",
+      "category": "fruits",
+      "price": 60,
+      "originalPrice": 70,
+      "unit": "/ dozen",
+      "stock": 90,
+      "inStock": true,
+      "rating": 4.7,
+      "reviewsCount": 68,
+      "image": "images/ripe_bananas.png",
+      "badge": "Naturally Ripened",
+      "organic": true,
+      "description": "Ethylene-free, carbide-free bananas packed with potassium and natural sweetness.",
+      "isFeatured": false
+    },
+    {
+      "id": 14,
+      "title": "Sweet Mountain Apples",
+      "category": "fruits",
+      "price": 180,
+      "originalPrice": 210,
+      "unit": "/ kg",
+      "stock": 40,
+      "inStock": true,
+      "rating": 4.8,
+      "reviewsCount": 77,
+      "image": "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Crisp & Juicy",
+      "organic": true,
+      "description": "Hand-picked crunchy apples grown in organic Himalayan orchards with natural wax.",
+      "isFeatured": false
+    },
+    {
+      "id": 15,
+      "title": "Fresh Watermelon",
+      "category": "fruits",
+      "price": 40,
+      "originalPrice": 50,
+      "unit": "/ kg",
+      "stock": 30,
+      "inStock": true,
+      "rating": 4.6,
+      "reviewsCount": 31,
+      "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Hydrating",
+      "organic": true,
+      "description": "Sweet, juicy deep red watermelon with delicate crisp texture.",
+      "isFeatured": false
+    },
+    {
+      "id": 16,
+      "title": "Cold-Pressed Mustard Oil (Kachi Ghani)",
+      "category": "pantry",
+      "price": 260,
+      "originalPrice": 290,
+      "unit": "/ liter",
+      "stock": 50,
+      "inStock": true,
+      "rating": 4.9,
+      "reviewsCount": 88,
+      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1200&auto=format&fit=crop&q=100",
+      "badge": "Wood Pressed",
+      "organic": true,
+      "description": "Traditional Kolhu/wood-pressed pure mustard oil extracted below 45°C to preserve pungent pungency and all natural antioxidants.",
+      "isFeatured": false
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-admin",
+      "name": "Gauranga Farm Admin",
+      "email": "admin@gauranga.farm",
+      "phone": "9988776655",
+      "passwordHash": "$2b$10$hWRm.m.VU3Jg0R2luK.s7.i/rXqOVE31zqk/RSrMffphRdYWW.Qn2",
+      "role": "admin",
+      "createdAt": "2026-09-12T08:02:38.923Z"
+    },
+    {
+      "id": "usr-cust-1",
+      "name": "Rahul Kumar",
+      "email": "rahul@example.com",
+      "phone": "9876543210",
+      "passwordHash": "$2b$10$hWRm.m.VU3Jg0R2luK.s7.JSJRtWyPdxDGQCn6Atf9nswaHEui2JW",
+      "role": "customer",
+      "address": "Flat 402, Vrindavan Heights, Sector 14, Mumbai",
+      "createdAt": "2026-09-12T08:02:38.924Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1789202264635",
+      "orderNumber": "GOF-2026-3451",
+      "userId": null,
+      "customer": {
+        "name": "Gaurav Sharma",
+        "phone": "9876543210",
+        "email": "gaurav.sharma@example.com",
+        "address": "Villa 12, Palm Meadows",
+        "city": "Vrindavan",
+        "pincode": "281121"
+      },
+      "items": [
+        {
+          "id": 1,
+          "title": "A2 Cultured Golden Ghee",
+          "price": 1800,
+          "quantity": 1,
+          "unit": "/ kg"
+        }
+      ],
+      "subtotal": 1800,
+      "discount": 0,
+      "couponCode": null,
+      "deliveryFee": 0,
+      "totalAmount": 1800,
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Confirmed",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "description": "Order received and payment recorded.",
+          "timestamp": "Sep 12, 2026, 8:37 AM"
+        },
+        {
+          "status": "Confirmed",
+          "description": "Farm packaging department confirmed the items.",
+          "timestamp": "Sep 12, 2026, 8:37 AM"
+        }
+      ],
+      "createdAt": "2026-09-12T08:37:44.662Z"
+    },
+    {
+      "id": "ord-1789200397288",
+      "orderNumber": "GOF-2026-1318",
+      "userId": null,
+      "customer": {
+        "name": "FullStack Tester",
+        "phone": "9876543210",
+        "email": "test@farm.org",
+        "address": "108 Govardhan Marg",
+        "city": "Vrindavan",
+        "pincode": "281121"
+      },
+      "items": [
+        {
+          "id": 1,
+          "title": "Fresh Desi Tomatoes",
+          "price": 60,
+          "quantity": 2
+        }
+      ],
+      "subtotal": 120,
+      "discount": 0,
+      "couponCode": null,
+      "deliveryFee": 0,
+      "totalAmount": 170,
+      "paymentMethod": "upi",
+      "paymentStatus": "Paid",
+      "orderStatus": "Confirmed",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "description": "Order received and payment recorded.",
+          "timestamp": "Sep 12, 2026, 8:06 AM"
+        },
+        {
+          "status": "Confirmed",
+          "description": "Farm packaging department confirmed the items.",
+          "timestamp": "Sep 12, 2026, 8:06 AM"
+        }
+      ],
+      "createdAt": "2026-09-12T08:06:37.364Z"
+    },
+    {
+      "id": "ord-1001",
+      "orderNumber": "GOF-2026-1001",
+      "userId": "usr-cust-1",
+      "customer": {
+        "name": "Rahul Kumar",
+        "email": "rahul@example.com",
+        "phone": "9876543210",
+        "address": "Flat 402, Vrindavan Heights, Sector 14",
+        "city": "Mumbai",
+        "pincode": "400001",
+        "notes": "Please call before delivery"
+      },
+      "items": [
+        {
+          "id": 1,
+          "title": "A2 Cultured Golden Ghee",
+          "price": 1800,
+          "unit": "/ kg",
+          "quantity": 1,
+          "image": "images/ghee.jpg"
+        },
+        {
+          "id": 3,
+          "title": "Fresh White Butter (Makhan)",
+          "price": 600,
+          "unit": "/ kg",
+          "quantity": 2,
+          "image": "images/butter.jpg"
+        }
+      ],
+      "subtotal": 3000,
+      "discount": 0,
+      "deliveryFee": 0,
+      "totalAmount": 3000,
+      "paymentMethod": "upi",
+      "paymentStatus": "Paid",
+      "orderStatus": "Out for Delivery",
+      "timeline": [
+        {
+          "status": "Order Placed",
+          "description": "Order received and confirmed by customer.",
+          "timestamp": "2026-09-11 09:30 AM"
+        },
+        {
+          "status": "Packed at Farm",
+          "description": "Items freshly packed with cold insulation.",
+          "timestamp": "2026-09-11 02:15 PM"
+        },
+        {
+          "status": "Dispatched",
+          "description": "Handed over to farm delivery partner.",
+          "timestamp": "2026-09-12 07:00 AM"
+        },
+        {
+          "status": "Out for Delivery",
+          "description": "Delivery executive is on the way to your address.",
+          "timestamp": "2026-09-12 08:30 AM"
+        }
+      ],
+      "createdAt": "2026-09-11T09:30:00Z"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "GAURANGA10",
+      "discountPercent": 10,
+      "minOrder": 499,
+      "maxDiscount": 200,
+      "description": "10% OFF on orders above ₹499",
+      "isActive": true
+    },
+    {
+      "code": "DESI50",
+      "discountAmount": 50,
+      "minOrder": 399,
+      "description": "Flat ₹50 OFF on orders above ₹399",
+      "isActive": true
+    },
+    {
+      "code": "FREESHIP",
+      "freeShipping": true,
+      "minOrder": 0,
+      "description": "Free Delivery on any order",
+      "isActive": true
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "author": "Ananya Sharma",
+      "city": "Mumbai",
+      "rating": 5,
+      "product": "A2 Cultured Golden Ghee",
+      "comment": "The aroma takes me right back to my grandmother's village. Pure granular texture and incredible taste with warm rotis!",
+      "verified": true,
+      "date": "2026-03-05"
+    },
+    {
+      "id": "rev-2",
+      "author": "Vikram Malhotra",
+      "city": "Pune",
+      "rating": 5,
+      "product": "Pure A2 Gir Cow Raw Milk",
+      "comment": "My kids have been drinking this milk for 3 months now. Digestibility is unmatched compared to store cartons.",
+      "verified": true,
+      "date": "2026-03-08"
+    },
+    {
+      "id": "rev-3",
+      "author": "Meera Joshi",
+      "city": "Surat",
+      "rating": 5,
+      "product": "Fresh White Butter (Makhan)",
+      "comment": "So soft and fragrant! It melts immediately and has that authentic buttermilk hint. Five stars for fast delivery.",
+      "verified": true,
+      "date": "2026-03-10"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-1789200397392",
+      "name": "Radha Priya",
+      "email": "radha@test.com",
+      "phone": "9988776655",
+      "subject": "Farm Visit",
+      "message": "Interested in Sunday Gau Seva tour",
+      "type": "general",
+      "status": "new",
+      "createdAt": "2026-09-12T08:06:37.392Z"
+    },
+    {
+      "id": "inq-1",
+      "name": "Sunita Patel",
+      "email": "sunita@example.com",
+      "phone": "9820011223",
+      "subject": "Weekend Farm Visit with Kids",
+      "message": "Hello, we would love to bring our children to feed Gir cows and see how Bilona butter is made. Are visits open this Sunday?",
+      "status": "new",
+      "createdAt": "2026-09-11T14:20:00Z"
+    }
+  ]
+}

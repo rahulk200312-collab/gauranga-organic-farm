@@ -5,6 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up | Gauranga Organic Farm</title>
+    <script>
+        (function() {
+            try {
+                var o = window.fetch;
+                var c = typeof o === 'function' ? o.bind(window) : o;
+                Object.defineProperty(window, 'fetch', {
+                    get: function() { return c; },
+                    set: function(f) { c = f; },
+                    configurable: true,
+                    enumerable: true
+                });
+                var p = window.Window ? window.Window.prototype : Object.getPrototypeOf(window);
+                if (p && p !== Object.prototype) {
+                    try {
+                        Object.defineProperty(p, 'fetch', {
+                            get: function() { return c; },
+                            set: function(f) { c = f; },
+                            configurable: true,
+                            enumerable: true
+                        });
+                    } catch(e) {}
+                }
+            } catch(e) {}
+        })();
+    </script>
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -39,6 +64,8 @@
             </div>
 
             <form id="signupForm" class="auth-form" onsubmit="handleSignup(event)">
+                <div id="signup-alert" style="display: none; padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1.2rem; font-size: 0.9rem;"></div>
+
                 <div class="input-group">
                     <label for="fullname">Full Name</label>
                     <div class="input-field">
@@ -102,7 +129,7 @@
                 <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
 
                 <div class="auth-footer">
-                    <p>Already have an account? <a href="#">Sign in</a></p>
+                    <p>Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Sign in</a></p>
                 </div>
             </form>
         </div>
@@ -110,7 +137,15 @@
 
     <script>
         let generatedOTP = null;
-        let isOtpVerified = false;
+
+        function showSignupAlert(msg, isError = true) {
+            const alert = document.getElementById("signup-alert");
+            alert.style.display = "block";
+            alert.style.background = isError ? "#fee2e2" : "#dcfce7";
+            alert.style.color = isError ? "#991b1b" : "#166534";
+            alert.style.border = isError ? "1px solid #f87171" : "1px solid #86efac";
+            alert.textContent = msg;
+        }
 
         function sendOTP() {
             const mobileInput = document.getElementById("mobile");
@@ -123,58 +158,82 @@
                 return;
             }
 
-            // Generate standard 4-digit Mock OTP
             generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
-            console.log("MOCK OTP Generated:", generatedOTP); // For debugging purposes
 
             document.getElementById("sendOtpBtn").textContent = "Resend OTP";
             mobileMsg.style.color = "var(--primary)";
-            mobileMsg.innerHTML = `OTP sent successfully! (<b>Mock OTP: ${generatedOTP}</b>)`;
+            mobileMsg.innerHTML = `OTP Sent! (<b>Code: ${generatedOTP}</b>)`;
 
             document.getElementById("otp-group").style.display = "block";
             document.getElementById("otp").setAttribute("required", "true");
         }
 
-        function handleSignup(e) {
+        async function handleSignup(e) {
             e.preventDefault();
+            const name = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
             const pass = document.getElementById("password").value;
             const confirm = document.getElementById("confirm_password").value;
             const errorMsg = document.getElementById("password-error");
             const otpInput = document.getElementById("otp").value.trim();
             const mobileMsg = document.getElementById("mobile-msg");
+            const btn = document.querySelector(".auth-btn");
 
             if (pass !== confirm) {
                 errorMsg.textContent = "Passwords do not match!";
                 return;
             }
-
             errorMsg.textContent = "";
 
             if (!generatedOTP) {
                 mobileMsg.style.color = "#e63946";
-                mobileMsg.textContent = "Please verify your mobile number first.";
+                mobileMsg.textContent = "Please click 'Send OTP' first.";
                 return;
             }
 
             if (otpInput !== generatedOTP) {
                 mobileMsg.style.color = "#e63946";
-                mobileMsg.textContent = "Invalid OTP. Please try again.";
+                mobileMsg.textContent = "Invalid OTP. Please enter the correct code.";
                 return;
             }
 
-            // OTP is matched
-            isOtpVerified = true;
-            mobileMsg.style.color = "var(--primary)";
-            mobileMsg.textContent = "Mobile number verified successfully!";
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Creating Account...';
+            btn.disabled = true;
 
-            // Mock successful registration
-            const btn = document.querySelector(".auth-btn");
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Registering...';
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        phone: mobile,
+                        password: pass
+                    })
+                });
 
-            setTimeout(() => {
-                alert("Account created successfully! Welcome to Gauranga Organic Farm.");
-                window.location.href = "index.html";
-            }, 1000);
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showSignupAlert(data.error || 'Registration failed.');
+                    btn.innerHTML = 'Create Account';
+                    btn.disabled = false;
+                    return;
+                }
+
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+
+                showSignupAlert("Account created successfully! Welcome to Gauranga Organic Farm.", false);
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 800);
+            } catch (err) {
+                showSignupAlert("Server connection failed. Please try again.");
+                btn.innerHTML = 'Create Account';
+                btn.disabled = false;
+            }
         }
     </script>
 </body>

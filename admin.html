@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Gauranga Organic Farm</title>
+    <script>
+        (function() {
+            try {
+                var o = window.fetch;
+                var c = typeof o === 'function' ? o.bind(window) : o;
+                Object.defineProperty(window, 'fetch', {
+                    get: function() { return c; },
+                    set: function(f) { c = f; },
+                    configurable: true,
+                    enumerable: true
+                });
+                var p = window.Window ? window.Window.prototype : Object.getPrototypeOf(window);
+                if (p && p !== Object.prototype) {
+                    try {
+                        Object.defineProperty(p, 'fetch', {
+                            get: function() { return c; },
+                            set: function(f) { c = f; },
+                            configurable: true,
+                            enumerable: true
+                        });
+                    } catch(e) {}
+                }
+            } catch(e) {}
+        })();
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .admin-nav {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .admin-nav .logo {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .admin-nav .admin-badge {
+            background: #d4a373;
+            color: #1b4332;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* KPI Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-family: var(--font-body);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Admin Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 2rem;
+            background: #fff;
+            padding: 0.5rem 1.5rem 0;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Tables & Content */
+        .content-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 1rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .badge-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-select {
+            padding: 0.4rem 0.6rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            background: #fff;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Admin Nav -->
+    <header class="admin-nav">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <a href="index.html" class="logo">
+                <i class="fas fa-seedling"></i> Gauranga Organic Farm
+            </a>
+            <span class="admin-badge">Admin Panel</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1.2rem;">
+            <a href="index.html" style="color: #fff; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem;">
+                <i class="fas fa-store"></i> View Storefront
+            </a>
+            <button onclick="logoutAdmin()" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- Auth Gate Check Banner (if not logged in) -->
+        <div id="auth-banner" style="display: none; background: #fef3c7; border: 1px solid #f59e0b; padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; align-items: center; justify-content: space-between;">
+            <div>
+                <strong style="color: #92400e;"><i class="fas fa-lock"></i> Testing Mode Notice:</strong>
+                <span style="color: #78350f; margin-left: 0.5rem;">Click the button on the right to authenticate as Demo Farm Admin.</span>
+            </div>
+            <button onclick="loginAsDemoAdmin()" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 6px;">
+                <i class="fas fa-key"></i> Authenticate as Admin
+            </button>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dcfce7; color: #166534;">
+                    <i class="fas fa-indian-rupee-sign"></i>
+                </div>
+                <div>
+                    <div class="stat-val" id="kpi-revenue">₹0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dbeafe; color: #1e40af;">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div>
+                    <div class="stat-val" id="kpi-orders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fed7aa; color: #9a3412;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <div class="stat-val" id="kpi-pending">0</div>
+                    <div class="stat-label">Pending / Processing</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #f3e8ff; color: #6b21a8;">
+                    <i class="fas fa-carrot"></i>
+                </div>
+                <div>
+                    <div class="stat-val" id="kpi-products">0</div>
+                    <div class="stat-label">Active Products</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('orders')">
+                <i class="fas fa-shopping-cart"></i> Orders Pipeline
+            </button>
+            <button class="tab-btn" onclick="switchTab('products')">
+                <i class="fas fa-seedling"></i> Products & Inventory
+            </button>
+            <button class="tab-btn" onclick="switchTab('inquiries')">
+                <i class="fas fa-envelope-open-text"></i> Customer Inquiries
+            </button>
+            <button class="tab-btn" onclick="switchTab('database')">
+                <i class="fas fa-database"></i> Database & Email Logs
+            </button>
+        </div>
+
+        <!-- TAB 1: ORDERS -->
+        <div id="tab-orders" class="content-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <h3 style="color: var(--primary-dark); font-size: 1.3rem;">Recent Customer Orders</h3>
+                <div style="display: flex; gap: 0.8rem; align-items: center;">
+                    <label style="font-size: 0.85rem; color: var(--text-light);">Status Filter:</label>
+                    <select id="order-filter-status" onchange="loadOrders()" style="padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Packed">Packed</option>
+                        <option value="Dispatched">Dispatched</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                    <button onclick="loadOrders()" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 6px;">
+                        <i class="fas fa-rotate"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <tr><td colspan="7" style="text-align: center; color: var(--text-light); padding: 2rem;">Loading orders...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: PRODUCTS -->
+        <div id="tab-products" class="content-card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <h3 style="color: var(--primary-dark); font-size: 1.3rem;">Farm Products & Stock</h3>
+                <button onclick="openAddProductModal()" class="btn btn-primary" style="border-radius: 8px; padding: 0.6rem 1.2rem; font-size: 0.9rem;">
+                    <i class="fas fa-plus-circle"></i> Add New Product
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 2rem;">Loading products...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: INQUIRIES -->
+        <div id="tab-inquiries" class="content-card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="color: var(--primary-dark); font-size: 1.3rem;">Customer Inquiries & Farm Visits</h3>
+                <button onclick="loadInquiries()" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 6px;">
+                    <i class="fas fa-rotate"></i> Refresh
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inquiries-tbody">
+                        <tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;">Loading inquiries...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: DATABASE & EMAIL LOGS -->
+        <div id="tab-database" class="content-card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3 style="color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.3rem;">
+                        <i class="fas fa-database" style="color: var(--accent);"></i> SQLite Database & Email Confirmation System
+                    </h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem; margin: 0;">
+                        Persistent storage engine and automated order confirmation mailer.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.8rem; align-items: center;">
+                    <button onclick="triggerTestEmail()" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 6px;">
+                        <i class="fas fa-paper-plane"></i> Send Test Email to rk7222122@gmail.com
+                    </button>
+                    <button onclick="loadDatabaseAndEmailLogs()" class="btn btn-outline" style="padding: 0.5rem 0.8rem; font-size: 0.85rem; border-radius: 6px;">
+                        <i class="fas fa-rotate"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Database Diagnostic Info Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.2rem;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
+                        <span style="background: #e0e7ff; color: #3730a3; padding: 8px; border-radius: 8px; font-size: 1.2rem;">
+                            <i class="fas fa-server"></i>
+                        </span>
+                        <div>
+                            <strong style="color: #1e293b;">Primary Database Engine</strong>
+                            <div style="font-size: 0.8rem; color: #64748b;" id="db-engine-type">SQLite 3 (Persistent)</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.85rem; color: #334155; margin-top: 0.8rem; line-height: 1.5;">
+                        <div>• Storage File: <code style="background: #e2e8f0; padding: 2px 5px; border-radius: 4px;" id="db-file-path">/data/gauranga_farm.sqlite</code></div>
+                        <div>• DB Size: <span id="db-file-size" style="font-weight: 600;">Calculating...</span></div>
+                        <div>• Status: <span style="color: #16a34a; font-weight: 600;">● Active & Ready</span></div>
+                    </div>
+                </div>
+
+                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 1.2rem;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
+                        <span style="background: #dcfce7; color: #15803d; padding: 8px; border-radius: 8px; font-size: 1.2rem;">
+                            <i class="fas fa-envelope-circle-check"></i>
+                        </span>
+                        <div>
+                            <strong style="color: #14532d;">Order Notification Mailer</strong>
+                            <div style="font-size: 0.8rem; color: #166534;">Store Owner Alert Active</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.85rem; color: #166534; margin-top: 0.8rem; line-height: 1.5;">
+                        <div>• Owner Email: <strong id="db-admin-email">rk7222122@gmail.com</strong></div>
+                        <div>• Customer Confirmation: <strong>Enabled (Auto-sent on order)</strong></div>
+                        <div>• Email Queue: <span style="color: #15803d; font-weight: 600;">Operational</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Tables Overview -->
+            <h4 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 1rem;">
+                <i class="fas fa-table"></i> SQLite Database Tables & Records
+            </h4>
+            <div class="table-responsive" style="margin-bottom: 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table Name</th>
+                            <th>Description</th>
+                            <th>Total Records</th>
+                            <th>Storage State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-tables-tbody">
+                        <tr><td colspan="4" style="text-align: center; color: var(--text-light); padding: 1.5rem;">Reading SQLite schema...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Real-time Email Logs -->
+            <h4 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 1rem;">
+                <i class="fas fa-history"></i> Recent Order Email Notifications Log
+            </h4>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Order ID</th>
+                            <th>Recipient</th>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Delivery Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="email-logs-tbody">
+                        <tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 1.5rem;">Loading email records...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Add Product -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddProductModal()">&times;</span>
+            <h3 style="color: var(--primary-dark); margin-bottom: 1.5rem;"><i class="fas fa-plus-circle"></i> Add Farm Product</h3>
+            <form id="add-product-form" onsubmit="handleAddProduct(event)">
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Product Name</label>
+                    <input type="text" id="prod-title" required placeholder="e.g. Organic Desi Cucumber" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Category</label>
+                        <select id="prod-category" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="dairy">Dairy</option>
+                            <option value="pantry">Pantry & Honey</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Unit</label>
+                        <input type="text" id="prod-unit" placeholder="/ kg or / dozen" required value="/ kg" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Price (₹)</label>
+                        <input type="number" id="prod-price" required min="1" placeholder="60" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Initial Stock</label>
+                        <input type="number" id="prod-stock" required min="1" placeholder="50" value="50" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Image URL (or path)</label>
+                    <input type="text" id="prod-image" placeholder="images/organic_green_peas.png or https://..." style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem;">Description</label>
+                    <textarea id="prod-desc" rows="3" placeholder="Brief details about organic cultivation..." style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 8px; padding: 0.8rem;">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let token = localStorage.getItem('token');
+        let user = JSON.parse(localStorage.getItem('user') || 'null');
+
+        document.addEventListener("DOMContentLoaded", () => {
+            checkAuthAndLoad();
+        });
+
+        async function checkAuthAndLoad() {
+            if (!token || !user || user.role !== 'admin') {
+                // Try auto demo admin login if no admin token
+                await loginAsDemoAdmin(false);
+            }
+            loadDashboard();
+        }
+
+        async function loginAsDemoAdmin(showAlert = true) {
+            try {
+                const res = await fetch('/api/auth/demo-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role: 'admin' })
+                });
+                const data = await res.json();
+                if (data.token) {
+                    token = data.token;
+                    user = data.user;
+                    localStorage.setItem('token', token);
+                    localStorage.setItem('user', JSON.stringify(user));
+                    document.getElementById('auth-banner').style.display = 'none';
+                    if (showAlert) alert("Authenticated as Admin successfully!");
+                    loadDashboard();
+                }
+            } catch (e) {
+                console.error("Demo login error:", e);
+                document.getElementById('auth-banner').style.display = 'flex';
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.getElementById('tab-orders').style.display = tab === 'orders' ? 'block' : 'none';
+            document.getElementById('tab-products').style.display = tab === 'products' ? 'block' : 'none';
+            document.getElementById('tab-inquiries').style.display = tab === 'inquiries' ? 'block' : 'none';
+            const dbTab = document.getElementById('tab-database');
+            if (dbTab) dbTab.style.display = tab === 'database' ? 'block' : 'none';
+
+            if (tab === 'orders') loadOrders();
+            if (tab === 'products') loadProducts();
+            if (tab === 'inquiries') loadInquiries();
+            if (tab === 'database') loadDatabaseAndEmailLogs();
+        }
+
+        async function loadDashboard() {
+            loadStats();
+            loadOrders();
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/admin/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success && data.stats) {
+                    document.getElementById('kpi-revenue').textContent = `₹${data.stats.totalRevenue.toLocaleString()}`;
+                    document.getElementById('kpi-orders').textContent = data.stats.totalOrders;
+                    document.getElementById('kpi-pending').textContent = data.stats.pendingOrders;
+                    document.getElementById('kpi-products').textContent = data.stats.productsCount;
+                }
+            } catch (err) {
+                console.error("Stats load err:", err);
+            }
+        }
+
+        async function loadOrders() {
+            const tbody = document.getElementById('orders-tbody');
+            const statusFilter = document.getElementById('order-filter-status').value;
+            
+            try {
+                const url = statusFilter === 'all' ? '/api/orders' : `/api/orders?status=${statusFilter}`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                if (!data.success || !data.orders || data.orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-light); padding: 2rem;">No orders found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.orders.map(o => {
+                    const itemsDesc = o.items.map(i => `${i.quantity}x ${i.title}`).join(', ');
+                    return `
+                        <tr>
+                            <td>
+                                <b><a href="track.html?order=${o.orderNumber}" target="_blank" style="color: var(--primary); text-decoration: underline;">${o.orderNumber}</a></b>
+                                <div style="font-size: 0.75rem; color: #94a3b8;">${new Date(o.createdAt).toLocaleDateString()}</div>
+                            </td>
+                            <td>
+                                <div><b>${o.customer.name}</b></div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">${o.customer.phone}</div>
+                            </td>
+                            <td style="max-width: 250px; font-size: 0.85rem; color: #475569;" title="${itemsDesc}">
+                                ${itemsDesc.length > 50 ? itemsDesc.substring(0, 50) + '...' : itemsDesc}
+                            </td>
+                            <td><b>₹${o.totalAmount}</b></td>
+                            <td>
+                                <span style="font-size: 0.8rem; text-transform: uppercase;">${o.paymentMethod}</span>
+                                <div style="font-size: 0.75rem; color: ${o.paymentStatus === 'Paid' ? '#166534' : '#9a3412'}; font-weight: 600;">${o.paymentStatus}</div>
+                            </td>
+                            <td>
+                                <span class="badge-status badge-${o.orderStatus.toLowerCase().replace(/\s+/g, '-')}">
+                                    ${o.orderStatus}
+                                </span>
+                            </td>
+                            <td>
+                                <select class="status-select" onchange="updateOrderStatus('${o.orderNumber}', this.value)">
+                                    <option value="" disabled selected>Change...</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Packed">Packed</option>
+                                    <option value="Dispatched">Dispatched</option>
+                                    <option value="Out for Delivery">Out for Delivery</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #ef4444; padding: 2rem;">Error loading orders.</td></tr>';
+            }
+        }
+
+        async function updateOrderStatus(orderNumber, newStatus) {
+            try {
+                const res = await fetch(`/api/orders/${orderNumber}/status`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadOrders();
+                    loadStats();
+                } else {
+                    alert(data.error || 'Failed to update order status');
+                }
+            } catch (err) {
+                alert('Server error updating order');
+            }
+        }
+
+        async function loadProducts() {
+            const tbody = document.getElementById('products-tbody');
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+
+                if (!data.success || !data.products) return;
+
+                tbody.innerHTML = data.products.map(p => `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                <img src="${p.image}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;">
+                                <div>
+                                    <b>${p.title}</b>
+                                    <div style="font-size: 0.75rem; color: var(--text-light);">${p.badge || 'Organic'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-transform: capitalize;">${p.category}</td>
+                        <td><b>₹${p.price}</b> <span style="font-size: 0.8rem; color: #64748b;">${p.unit}</span></td>
+                        <td>
+                            <input type="number" min="0" value="${p.stock}" onchange="quickUpdateStock(${p.id}, this.value)" style="width: 65px; padding: 0.3rem 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </td>
+                        <td>
+                            <span style="color: ${p.inStock ? '#166534' : '#991b1b'}; font-weight: 600; font-size: 0.85rem;">
+                                ${p.inStock ? '● In Stock' : '○ Out of Stock'}
+                            </span>
+                        </td>
+                        <td>
+                            <button onclick="deleteProduct(${p.id})" style="background: #fee2e2; color: #991b1b; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #ef4444;">Failed to load products.</td></tr>';
+            }
+        }
+
+        async function quickUpdateStock(id, newStock) {
+            try {
+                await fetch(`/api/products/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ stock: Number(newStock) })
+                });
+                loadStats();
+            } catch (e) {
+                console.error("Stock update failed", e);
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm("Are you sure you want to delete this product?")) return;
+            try {
+                await fetch(`/api/products/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadProducts();
+                loadStats();
+            } catch (e) {
+                alert("Failed to delete product");
+            }
+        }
+
+        function openAddProductModal() {
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeAddProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        async function handleAddProduct(e) {
+            e.preventDefault();
+            const product = {
+                title: document.getElementById('prod-title').value,
+                category: document.getElementById('prod-category').value,
+                unit: document.getElementById('prod-unit').value,
+                price: Number(document.getElementById('prod-price').value),
+                stock: Number(document.getElementById('prod-stock').value),
+                image: document.getElementById('prod-image').value || 'images/organic_green_peas.png',
+                description: document.getElementById('prod-desc').value
+            };
+
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(product)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeAddProductModal();
+                    document.getElementById('add-product-form').reset();
+                    loadProducts();
+                    loadStats();
+                } else {
+                    alert(data.error || 'Failed to add product');
+                }
+            } catch (e) {
+                alert("Error adding product");
+            }
+        }
+
+        async function loadInquiries() {
+            const tbody = document.getElementById('inquiries-tbody');
+            try {
+                const res = await fetch('/api/inquiries', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (!data.success || !data.inquiries || data.inquiries.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;">No customer inquiries yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.inquiries.map(inq => `
+                    <tr>
+                        <td style="font-size: 0.8rem; color: #64748b;">${new Date(inq.createdAt).toLocaleDateString()}</td>
+                        <td><b>${inq.name}</b></td>
+                        <td>
+                            <div>${inq.email || '-'}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">${inq.phone || '-'}</div>
+                        </td>
+                        <td><span style="background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">${inq.subject || 'General'}</span></td>
+                        <td style="max-width: 300px; font-size: 0.85rem;">${inq.message}</td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #ef4444;">Error loading inquiries.</td></tr>';
+            }
+        }
+
+        async function loadDatabaseAndEmailLogs() {
+            // 1. Fetch Database Information
+            try {
+                const res = await fetch('/api/admin/database-info', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success && data.database) {
+                    const db = data.database;
+                    const sq = db.sqlite || {};
+                    document.getElementById('db-engine-type').textContent = sq.engine || 'SQLite 3 Engine';
+                    document.getElementById('db-file-path').textContent = sq.path || '/data/gauranga_farm.sqlite';
+                    document.getElementById('db-file-size').textContent = sq.sizeBytes ? `${(sq.sizeBytes / 1024).toFixed(1)} KB` : 'Created & Synced';
+
+                    const tablesTbody = document.getElementById('db-tables-tbody');
+                    const descriptions = {
+                        products: "Farm produce catalogue with stock, pricing and categories",
+                        users: "Registered farm customers and administrator credentials",
+                        orders: "Live customer orders, order timeline tracking, address and payment",
+                        coupons: "Promotional discount codes and minimum cart thresholds",
+                        reviews: "Customer feedback and verified product ratings",
+                        inquiries: "Farm visit bookings and contact form inquiries",
+                        email_logs: "Real-time log of dispatched confirmation emails"
+                    };
+
+                    const tableRows = Object.entries(sq.tables || {}).map(([tbl, count]) => `
+                        <tr>
+                            <td><code style="font-weight: 700; color: #1b4332; font-size: 0.95rem;">${tbl}</code></td>
+                            <td style="color: #475569; font-size: 0.85rem;">${descriptions[tbl] || 'Persistent application records'}</td>
+                            <td><span style="font-weight: 700; color: #1e293b; font-size: 1rem;">${count}</span> records</td>
+                            <td><span style="color: #16a34a; font-weight: 600; font-size: 0.85rem;">● Synced in SQLite</span></td>
+                        </tr>
+                    `).join('');
+
+                    tablesTbody.innerHTML = tableRows || '<tr><td colspan="4">No table information found.</td></tr>';
+                }
+            } catch (err) {
+                console.error("Database info fetch error:", err);
+            }
+
+            // 2. Fetch Email Logs
+            try {
+                const emailTbody = document.getElementById('email-logs-tbody');
+                const res = await fetch('/api/admin/email-logs', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.targetAdminEmail) {
+                    const adminEmailEl = document.getElementById('db-admin-email');
+                    if (adminEmailEl) adminEmailEl.textContent = data.targetAdminEmail;
+                }
+
+                if (!data.success || !data.logs || data.logs.length === 0) {
+                    emailTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 2rem;">No email notifications logged yet. Place an order to see confirmation emails.</td></tr>';
+                    return;
+                }
+
+                emailTbody.innerHTML = data.logs.map(log => `
+                    <tr>
+                        <td style="font-size: 0.8rem; color: #64748b;">${log.created_at || 'Just now'}</td>
+                        <td><strong style="color: #1b4332;">${log.order_number || '-'}</strong></td>
+                        <td><code>${log.recipient}</code></td>
+                        <td><span style="background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase;">${log.type?.replace(/_/g, ' ') || 'Notification'}</span></td>
+                        <td style="max-width: 260px; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${log.subject}">${log.subject}</td>
+                        <td>
+                            <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; background: ${log.status === 'Sent' ? '#dcfce7' : '#fee2e2'}; color: ${log.status === 'Sent' ? '#15803d' : '#991b1b'};">
+                                <i class="fas fa-${log.status === 'Sent' ? 'check-circle' : 'exclamation-circle'}"></i> ${log.status}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error("Email logs fetch error:", err);
+            }
+        }
+
+        async function triggerTestEmail() {
+            const email = prompt("Enter the email address to send test confirmation to:", "rk7222122@gmail.com");
+            if (!email) return;
+
+            try {
+                const res = await fetch('/api/admin/send-test-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert(`✅ Test notification dispatched to ${email}! Check your inbox/spam or the email log below.`);
+                    loadDatabaseAndEmailLogs();
+                } else {
+                    alert(data.error || 'Failed to dispatch test email.');
+                }
+            } catch (err) {
+                alert('Connection error sending test email.');
+            }
+        }
+    </script>
+</body>
+
+</html>

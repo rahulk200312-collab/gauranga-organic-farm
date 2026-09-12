@@ -1,0 +1,8 @@
+{
+  "name": "Gauranga Organic Farm",
+  "description": "Farm-fresh 100% certified organic vegetables, fruits, and A2 dairy products from Gir cows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

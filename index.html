@@ -5,6 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gauranga Organic Farm | Fresh & Natural</title>
+    <script>
+        (function() {
+            try {
+                var o = window.fetch;
+                var c = typeof o === 'function' ? o.bind(window) : o;
+                Object.defineProperty(window, 'fetch', {
+                    get: function() { return c; },
+                    set: function(f) { c = f; },
+                    configurable: true,
+                    enumerable: true
+                });
+                var p = window.Window ? window.Window.prototype : Object.getPrototypeOf(window);
+                if (p && p !== Object.prototype) {
+                    try {
+                        Object.defineProperty(p, 'fetch', {
+                            get: function() { return c; },
+                            set: function(f) { c = f; },
+                            configurable: true,
+                            enumerable: true
+                        });
+                    } catch(e) {}
+                }
+            } catch(e) {}
+        })();
+    </script>
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -34,6 +59,7 @@
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#shop">Shop Fresh</a></li>
                 <li><a href="#about">Our Story</a></li>
+                <li><a href="track.html">Track Order</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -42,7 +68,7 @@
                     <input type="text" id="search-input" placeholder="Search..." class="search-input">
                     <a href="#" aria-label="Search" class="search-btn" id="search-btn"><i class="fas fa-search"></i></a>
                 </div>
-                <a href="signup.html" aria-label="User Account"><i class="fas fa-user"></i></a>
+                <div id="user-session-wrapper"></div>
                 <a href="checkout.html" class="cart-icon" aria-label="Shopping Cart">
                     <i class="fas fa-shopping-basket"></i>
                     <span class="cart-count">0</span>
@@ -56,23 +82,138 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="home" class="hero">
-        <div class="hero-content">
-            <span class="badge">Direct from our Farm</span>
-            <h1>Nature's Purest <span>Bounty</span></h1>
-            <p>Experience the true taste of ancient Indian farming. We grow organic, pesticide-free vegetables, fruits,
-                and A2 dairy products with love and care.</p>
-            <div class="hero-btns">
-                <a href="#shop" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
-                <a href="#about" class="btn btn-outline">Our Farming Process</a>
+    <!-- Home Page Main Banner Carousel (7 Featured Banners) -->
+    <div class="banner-carousel-wrapper" id="home">
+        <div class="banner-carousel" id="banner-carousel">
+            <div class="banner-slides-container" id="banner-slides-container">
+                
+                <!-- Slide 1: Farm Fresh Organic Produce -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-leaf"></i> 100% Certified Organic Farm</span>
+                        <h1 class="banner-title">Harvested at Dawn, <span>Delivered Fresh</span></h1>
+                        <p class="banner-desc">Pesticide-free vegetables, crisp greens, and seasonal fruits handpicked daily from our Vrindavan farm. Pure nutrition just as Mother Nature intended.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-basket-shopping"></i> Shop Fresh Produce</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('GAURANGA10', this)">
+                                <i class="fas fa-tag"></i> Flat 10% OFF: <code>GAURANGA10</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: A2 Gir Cow Bilona Dairy -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1527153857715-3908f2ae5e81?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-cow"></i> Sacred Vedic Tradition</span>
+                        <h1 class="banner-title">Pure A2 Gir Cow <span>Cultured Bilona Ghee</span></h1>
+                        <p class="banner-desc">Handmade in clay pots using the traditional wooden churner method from happy, free-grazing indigenous Gir cows nurtured with organic green fodder.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-jar"></i> Order Pure A2 Dairy</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('DESI50', this)">
+                                <i class="fas fa-tag"></i> Flat ₹50 OFF: <code>DESI50</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Raw Wild Forest Honey -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-certificate"></i> Raw & Unpasteurized</span>
+                        <h1 class="banner-title">Wild Forest Honey <span>100% Raw & Pure</span></h1>
+                        <p class="banner-desc">Cold-extracted from dense herbal forest flora. Completely unfiltered, retaining active wild pollen, bio-enzymes, and natural antibacterial immunity benefits.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-shield-halved"></i> Explore Forest Honey</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('HONEY15', this)">
+                                <i class="fas fa-tag"></i> Flat 15% OFF: <code>HONEY15</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Traditional Wood-Pressed / Kachi Ghani Oils -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-droplet"></i> Real Wooden Kolhu Pressed</span>
+                        <h1 class="banner-title">Pure Kachi Ghani <span>Cold-Pressed Oils</span></h1>
+                        <p class="banner-desc">Slowly extracted without artificial heat or chemical solvents. Retains heart-healthy natural antioxidants, authentic nutty aroma, and pristine gold clarity.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-bottle-droplet"></i> Shop Wood-Pressed Oils</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('OIL100', this)">
+                                <i class="fas fa-tag"></i> Flat ₹100 OFF: <code>OIL100</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Ancient Heritage Grains & Khapli Wheat -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-wheat-awn"></i> Ancient Native Grains</span>
+                        <h1 class="banner-title">Stone-Ground Atta & <span>Ancient Heritage Millets</span></h1>
+                        <p class="banner-desc">Unbleached, diabetic-friendly Emmer Khapli wheat and whole indigenous millets milled on traditional slow stone chakki to protect vital wheat germ & fiber.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-mortar-pestle"></i> Explore Grains & Flour</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('GRAIN20', this)">
+                                <i class="fas fa-tag"></i> 20% OFF Combo: <code>GRAIN20</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Vrindavan Farm & Sacred Gaushala Tour -->
+                <div class="banner-slide" style="background-image: url('images/gauranga_cows.png');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-heart"></i> Ahimsa & Cow Protection</span>
+                        <h1 class="banner-title">Visit Our Sacred Gaushala <span>& Vrindavan Farm</span></h1>
+                        <p class="banner-desc">Experience serenity with our holy cows, organic orchards, and regenerative farming. Free weekend educational farm walks for conscious families.</p>
+                        <div class="banner-actions">
+                            <a href="#about" class="banner-btn-primary"><i class="fas fa-map-location-dot"></i> Learn About Farm Tour</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('FARMVISIT', this)">
+                                <i class="fas fa-ticket"></i> Farm Pass: <code>FARMVISIT</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 7: Express Farm-to-Kitchen Subscription -->
+                <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=1600&auto=format&fit=crop&q=85');">
+                    <div class="banner-slide-content">
+                        <span class="banner-tag"><i class="fas fa-truck-fast"></i> Express Morning Delivery</span>
+                        <h1 class="banner-title">Zero Delivery Fee <span>On Orders Above ₹500</span></h1>
+                        <p class="banner-desc">Packed in 100% plastic-free, insulated biodegradable boxes. Guaranteed morning doorstep drop within 12 hours of field harvesting.</p>
+                        <div class="banner-actions">
+                            <a href="#shop" class="banner-btn-primary"><i class="fas fa-bolt"></i> Order Fresh Harvest</a>
+                            <div class="banner-coupon-pill" onclick="copyBannerCoupon('FREESHIP', this)">
+                                <i class="fas fa-tag"></i> Free Delivery: <code>FREESHIP</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Carousel Navigation Arrows -->
+            <button class="banner-arrow prev" id="banner-prev-btn" aria-label="Previous Slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="banner-arrow next" id="banner-next-btn" aria-label="Next Slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Carousel Indicator Dots (7 Banners) -->
+            <div class="banner-dots">
+                <button class="banner-dot active" aria-label="Slide 1"></button>
+                <button class="banner-dot" aria-label="Slide 2"></button>
+                <button class="banner-dot" aria-label="Slide 3"></button>
+                <button class="banner-dot" aria-label="Slide 4"></button>
+                <button class="banner-dot" aria-label="Slide 5"></button>
+                <button class="banner-dot" aria-label="Slide 6"></button>
+                <button class="banner-dot" aria-label="Slide 7"></button>
             </div>
         </div>
-        <div class="hero-image-wrapper">
-            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&auto=format&fit=crop&q=80"
-                alt="Fresh Organic Vegetables from Gauranga Farm" class="hero-image-hd">
-        </div>
-    </header>
+    </div>
 
     <!-- Features Section -->
     <section class="features">
@@ -240,6 +381,50 @@
         </div>
     </section>
 
+    <!-- Promotional Deal Strip Banner -->
+    <div style="padding: 0 1.5rem;">
+        <div class="deal-banner-strip">
+            <div class="deal-banner-info">
+                <div class="deal-icon-box">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="deal-banner-text">
+                    <h4>
+                        <span class="deal-badge">TODAY'S SPECIAL OFFER</span>
+                        Guaranteed Next-Morning Harvest Delivery
+                    </h4>
+                    <p>Order fresh today before 7:00 PM for guaranteed 7:00 AM morning harvest delivery. Use code <b>GAURANGA10</b> for 10% OFF!</p>
+                </div>
+            </div>
+            <div class="deal-banner-action">
+                <button class="deal-copy-btn" onclick="copyBannerCoupon('GAURANGA10', this)">
+                    <i class="fas fa-copy"></i> Code: <b>GAURANGA10</b>
+                </button>
+                <a href="#shop" class="deal-cta-btn">Shop Fresh Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Highlight Duo Banners -->
+    <div class="category-duo-banners">
+        <div class="duo-banner-card" style="background-image: url('images/ghee.jpg');">
+            <div class="duo-banner-content">
+                <span class="duo-banner-pill">Vedic A2 Dairy</span>
+                <h3 class="duo-banner-title">Cultured Bilona Ghee & Butter</h3>
+                <p class="duo-banner-desc">Hand-churned in clay pots from free-range indigenous Gir cows. Pure aroma and vitality.</p>
+                <a href="#shop" class="duo-banner-link">Explore Dairy Collection <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="duo-banner-card" style="background-image: url('https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=800&auto=format&fit=crop&q=80');">
+            <div class="duo-banner-content">
+                <span class="duo-banner-pill">Farm Direct Harvest</span>
+                <h3 class="duo-banner-title">Fresh Daily Organic Vegetables</h3>
+                <p class="duo-banner-desc">Desi heirloom tomatoes, fresh greens, and root crops grown without toxic chemical sprays.</p>
+                <a href="#shop" class="duo-banner-link">Shop Farm Greens <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
     <!-- Shop Section -->
     <section id="shop" class="products-section">
         <div class="section-title">
@@ -252,10 +437,28 @@
             <button class="filter-btn" data-filter="vegetables">Vegetables</button>
             <button class="filter-btn" data-filter="fruits">Fruits</button>
             <button class="filter-btn" data-filter="dairy">Dairy</button>
+            <button class="filter-btn" data-filter="pantry">Pantry & Honey</button>
         </div>
 
         <div class="products-grid" id="products-container">
             <!-- Products will be dynamically loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Quick Track Banner -->
+    <section style="padding: 0 2rem;">
+        <div class="track-banner">
+            <div>
+                <span style="background: rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Live Farm Logistics</span>
+                <h2 style="font-size: 2rem; margin: 0.5rem 0; color: #fff;">Track Your Fresh Delivery</h2>
+                <p style="color: rgba(255,255,255,0.85); font-size: 0.95rem; margin: 0;">Enter your Order ID (e.g. <b>GOF-2026-1001</b>) to track packing, harvest, & delivery dispatch.</p>
+            </div>
+            <form id="quick-track-form" class="track-banner-form">
+                <input type="text" id="quick-track-input" placeholder="e.g. GOF-2026-1001 or mobile number" required>
+                <button type="submit" class="btn btn-primary" style="background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 600; white-space: nowrap; padding: 0.85rem 1.4rem;">
+                    <i class="fas fa-truck-fast"></i> Track Order
+                </button>
+            </form>
         </div>
     </section>
 
@@ -275,7 +478,101 @@
                 <p>Every vegetable, fruit, and dairy product you buy supports local farmers and helps build a
                     sustainable
                     future for our children.</p>
-                <a href="#" class="btn btn-primary">Learn More</a>
+                <a href="#contact" class="btn btn-primary">Book Farm Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-title">
+            <h2>Loved by 10,000+ Organic Households</h2>
+            <p>Hear from families who transformed their health with Gauranga Vedic farm produce</p>
+        </div>
+        <div class="reviews-grid" id="reviews-container">
+            <!-- Dynamically populated from /api/reviews -->
+        </div>
+    </section>
+
+    <!-- Contact & Farm Visit Section -->
+    <section class="contact-section-full" id="contact">
+        <div class="section-title">
+            <h2>Visit Our Farm & Connect</h2>
+            <p>Experience the serenity of Vrindavan, meet our Gir cows, or inquire about wholesale subscriptions</p>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info-card">
+                <h3 style="color: var(--primary-dark); font-size: 1.4rem; margin-bottom: 1.5rem;">Farm Sanctuary Details</h3>
+                
+                <div class="contact-info-item">
+                    <i class="fas fa-map-location-dot"></i>
+                    <div>
+                        <strong style="color: var(--text-main);">Farm Location</strong>
+                        <p style="color: var(--text-light); margin-top: 0.2rem; font-size: 0.9rem;">Gauranga Vedic Cow Sanctuary & Organic Fields, Vrindavan, Mathura, Uttar Pradesh, 281121</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <i class="fas fa-phone-volume"></i>
+                    <div>
+                        <strong style="color: var(--text-main);">Helpline & Orders</strong>
+                        <p style="color: var(--text-light); margin-top: 0.2rem; font-size: 0.9rem;">+91 6200057077 (9 AM - 7 PM Daily)</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong style="color: var(--text-main);">Email Support</strong>
+                        <p style="color: var(--text-light); margin-top: 0.2rem; font-size: 0.9rem;">rahulk200312@gmail.com</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.2rem; background: #fff; border-radius: 12px; border: 1px dashed var(--border);">
+                    <h4 style="color: var(--primary); margin-bottom: 0.4rem;"><i class="fas fa-cow"></i> Sunday Farm Tours</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin: 0;">We welcome families for cow feeding (Gau Seva) and live farming demonstrations every Sunday morning.</p>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <div id="inq-response-msg" style="display: none; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;"></div>
+                <form id="inquiry-form">
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-main);">Your Full Name *</label>
+                        <input type="text" id="inq-name" required placeholder="e.g. Ramesh Sharma" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-main);">Phone Number *</label>
+                            <input type="tel" id="inq-phone" required placeholder="10-digit number" pattern="[0-9]{10}" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-main);">Email Address</label>
+                            <input type="email" id="inq-email" placeholder="name@example.com" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-main);">Inquiry Type</label>
+                        <select id="inq-subject" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);">
+                            <option value="Farm Visit / Gau Seva">Farm Visit & Gau Seva Booking</option>
+                            <option value="Bulk Produce Order">Bulk Organic Produce / Society Order</option>
+                            <option value="A2 Gir Cow Milk Subscription">A2 Milk Daily Subscription</option>
+                            <option value="General Inquiry">General Question</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-main);">Message / Requirements</label>
+                        <textarea id="inq-message" rows="4" required placeholder="Tell us how many family members, preferred date of visit, or delivery requirements..." style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-body);"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem; border-radius: 8px; font-size: 1rem; font-weight: 600;">
+                        <i class="fas fa-paper-plane"></i> Send Farm Inquiry
+                    </button>
+                </form>
             </div>
         </div>
     </section>
@@ -286,25 +583,32 @@
             <div class="footer-col">
                 <h3><i class="fas fa-seedling"></i> Gauranga Organic Farm</h3>
                 <p>Bringing you the healthiest, chemical-free food directly from Mother Earth.</p>
+                <div style="margin-top: 1rem;">
+                    <a href="admin.html" style="font-size: 0.8rem; color: rgba(255,255,255,0.7); text-decoration: underline;">
+                        <i class="fas fa-shield-halved"></i> Admin Management Portal
+                    </a>
+                </div>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#shop">Shop</a></li>
+                    <li><a href="track.html">Track Order</a></li>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#contact">Contact & Farm Tour</a></li>
+                    <li><a href="login.html">Sign In</a></li>
                 </ul>
             </div>
-            <div class="footer-col" id="contact">
+            <div class="footer-col" id="contact-footer">
                 <h4>Contact Us</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Vrindavan, India</p>
+                <p><i class="fas fa-map-marker-alt"></i> Vrindavan, Uttar Pradesh, India</p>
                 <p><i class="fas fa-envelope"></i> rahulk200312@gmail.com</p>
                 <p><i class="fas fa-phone"></i> +91 6200057077</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Gauranga Organic Farm. All rights reserved.</p>
+            <p>&copy; 2026 Gauranga Organic Farm. Full-Stack Production System.</p>
         </div>
     </footer>
 

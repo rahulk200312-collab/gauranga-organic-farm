@@ -897,3 +897,716 @@ footer {
         font-size: 2.5rem;
     }
 }
+
+/* ──── USER SESSION & DROPDOWN ──── */
+.user-menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.user-btn-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(45, 106, 79, 0.1);
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(45, 106, 79, 0.2);
+    transition: var(--transition);
+}
+
+.user-btn-badge:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.user-dropdown {
+    position: absolute;
+    right: 0;
+    top: 120%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 220px;
+    padding: 0.5rem 0;
+    z-index: 1000;
+    display: none;
+}
+
+.user-dropdown.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.user-dropdown a, .user-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    text-decoration: none;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-dropdown a:hover, .user-dropdown button:hover {
+    background: #f8fafc;
+    color: var(--primary);
+}
+
+.user-dropdown-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0.4rem 0;
+}
+
+/* ──── TRACK ORDER BANNER ──── */
+.track-banner {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    color: #fff;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    margin: 4rem auto;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.track-banner-form {
+    display: flex;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 460px;
+}
+
+.track-banner-form input {
+    flex: 1;
+    padding: 0.85rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+}
+
+.track-banner-form input:focus {
+    outline: 2px solid var(--accent);
+}
+
+@media (max-width: 800px) {
+    .track-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .track-banner-form {
+        flex-direction: column;
+    }
+}
+
+/* ──── REVIEWS / TESTIMONIALS SECTION ──── */
+.reviews-section {
+    padding: 5rem 2rem;
+    background: #f8fafc;
+}
+
+.reviews-grid {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.review-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.review-stars {
+    color: #f59e0b;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.review-text {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.review-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(45, 106, 79, 0.15);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* ──── CONTACT & FARM VISIT FORM ──── */
+.contact-section-full {
+    padding: 5rem 2rem;
+    background: #fff;
+}
+
+.contact-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+}
+
+.contact-info-card {
+    background: #f8fafc;
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.contact-info-item {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+}
+
+.contact-info-item i {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-top: 4px;
+}
+
+.contact-form-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 0;
+}
+
+@media (max-width: 850px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ──── HOME PAGE BANNER CAROUSEL ──── */
+.banner-carousel-wrapper {
+    max-width: 1240px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1.5rem;
+    position: relative;
+}
+
+.banner-carousel {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(27, 67, 50, 0.18);
+    background: #1b4332;
+    min-height: 480px;
+}
+
+.banner-slides-container {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    height: 100%;
+}
+
+.banner-slide {
+    min-width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 480px;
+    padding: 4rem 4.5rem;
+    box-sizing: border-box;
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 41, 30, 0.94) 0%, rgba(27, 67, 50, 0.88) 45%, rgba(27, 67, 50, 0.4) 100%);
+    z-index: 1;
+}
+
+.banner-slide-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    color: #ffffff;
+}
+
+.banner-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 163, 115, 0.25);
+    border: 1px solid rgba(212, 163, 115, 0.6);
+    color: #ffd8a8;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+.banner-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 1.18;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.banner-title span {
+    color: #d4a373;
+    font-style: italic;
+}
+
+.banner-desc {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+}
+
+.banner-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.banner-btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.35);
+}
+
+.banner-btn-primary:hover {
+    background: #b5835a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 163, 115, 0.45);
+}
+
+.banner-btn-outline {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+    backdrop-filter: blur(4px);
+}
+
+.banner-btn-outline:hover {
+    background: #ffffff;
+    color: var(--primary-dark);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.banner-coupon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(6px);
+}
+
+.banner-coupon-pill:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #ffd8a8;
+}
+
+.banner-coupon-pill code {
+    background: #ffffff;
+    color: var(--primary-dark);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Banner Slider Navigation Controls */
+.banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: var(--transition);
+    backdrop-filter: blur(8px);
+}
+
+.banner-arrow:hover {
+    background: #ffffff;
+    color: var(--primary-dark);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.banner-arrow.prev {
+    left: 1.5rem;
+}
+
+.banner-arrow.next {
+    right: 1.5rem;
+}
+
+.banner-dots {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.6rem;
+    z-index: 10;
+}
+
+.banner-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.banner-dot.active {
+    width: 28px;
+    border-radius: 10px;
+    background: #d4a373;
+}
+
+/* ──── PROMOTIONAL DEAL STRIP BANNER ──── */
+.deal-banner-strip {
+    background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 1.4rem 2rem;
+    margin: 2.5rem auto 3.5rem;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: 0 8px 24px rgba(45, 106, 79, 0.15);
+    border: 1px solid rgba(212, 163, 115, 0.3);
+}
+
+.deal-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.deal-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(212, 163, 115, 0.2);
+    border: 1px solid rgba(212, 163, 115, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ffd8a8;
+    flex-shrink: 0;
+}
+
+.deal-banner-text h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.deal-badge {
+    background: #d4a373;
+    color: #1b4332;
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.deal-banner-text p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.deal-banner-action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.deal-copy-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.deal-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #ffd8a8;
+}
+
+.deal-cta-btn {
+    background: #d4a373;
+    color: #1b4332;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.deal-cta-btn:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ──── CATEGORY HIGHLIGHT BANNER CARDS ──── */
+.category-duo-banners {
+    max-width: 1200px;
+    margin: 3rem auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem;
+    padding: 0 1.5rem;
+}
+
+.duo-banner-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 240px;
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+    background-size: cover;
+    background-position: center;
+}
+
+.duo-banner-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(15, 41, 30, 0.88) 100%);
+    z-index: 1;
+    transition: var(--transition);
+}
+
+.duo-banner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(27, 67, 50, 0.2);
+}
+
+.duo-banner-card:hover::before {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(15, 41, 30, 0.94) 100%);
+}
+
+.duo-banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.duo-banner-pill {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    color: #ffd8a8;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+}
+
+.duo-banner-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.duo-banner-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.duo-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffd8a8;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.duo-banner-link:hover {
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+/* Responsive adjustments for Banners */
+@media (max-width: 992px) {
+    .banner-slide {
+        padding: 3.5rem 2.5rem;
+        min-height: 440px;
+    }
+    .banner-title {
+        font-size: 2.4rem;
+    }
+    .deal-banner-strip {
+        flex-direction: column;
+        text-align: center;
+    }
+    .deal-banner-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    .deal-banner-action {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner-carousel-wrapper {
+        padding: 0 1rem;
+        margin: 1rem auto 2rem;
+    }
+    .banner-carousel {
+        border-radius: 16px;
+        min-height: 460px;
+    }
+    .banner-slide {
+        padding: 2.5rem 1.5rem;
+        min-height: 460px;
+    }
+    .banner-title {
+        font-size: 1.85rem;
+    }
+    .banner-desc {
+        font-size: 0.92rem;
+    }
+    .banner-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 0.9rem;
+    }
+    .banner-arrow.prev {
+        left: 0.8rem;
+    }
+    .banner-arrow.next {
+        right: 0.8rem;
+    }
+    .category-duo-banners {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+}
+
